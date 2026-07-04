@@ -1,0 +1,11 @@
+services:
+  hms-push-relay:
+    build: ./functions
+    ports:
+      - '8080:8080'
+    restart: unless-stopped
+    environment:
+      - HUAWEI_APP_ID=${HUAWEI_APP_ID}
+      - HUAWEI_CLIENT_ID=${HUAWEI_CLIENT_ID}
+      - HUAWEI_CLIENT_SECRET=${HUAWEI_CLIENT_SECRET}
+      - MAX_NOTIFICATIONS_PER_DAY=${MAX_NOTIFICATIONS_PER_DAY:-500}
