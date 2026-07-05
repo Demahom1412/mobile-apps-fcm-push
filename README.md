@@ -13,6 +13,35 @@ converts the payload with the same logic as the official FCM proxy
 (`functions/android.js` is unchanged), and forwards it to the HMS Push Kit REST
 API.
 
+## About this fork
+
+This fork exists to bring push notifications to a community-built **HMS flavor**
+of the [Home Assistant Companion Android app](https://github.com/home-assistant/android)
+targeting Huawei devices that ship without Google Play Services. The official
+app relies on Firebase Cloud Messaging and Home Assistant's hosted push proxy,
+neither of which work on HMS-only devices, so this relay replaces the FCM leg
+with the Huawei HMS Push Kit REST API while keeping the payload contract of the
+upstream proxy intact — Home Assistant Core doesn't need to know the difference.
+
+The entire conversion (the HMS Push Kit client, OAuth token handling, handler
+rewiring, tests, and this documentation) was written by **Claude Fable 5**,
+Anthropic's AI model, working through Claude Code alongside the matching `hms`
+flavor changes in the companion Android app fork.
+
+If you own a Huawei device and want native push notifications with Home
+Assistant, feel free to use this as a starting point — issues and improvements
+are welcome.
+
+### Status of the companion app changes
+
+The matching `hms` flavor of the Home Assistant Companion Android app (Huawei
+Location Kit, HMS Push Kit integration, AppGallery Connect setup) currently
+lives in a **private fork**. With the
+[AppGallery Connect SDK documentation](https://developer.huawei.com/consumer/en/doc/AppGallery-connect-Guides/agc-get-started-android-0000001058210705)
+and an AI assistant, converting the push notification path from FCM to HMS is
+remarkably simple — the two APIs are close enough that most of the work is
+mechanical.
+
 ## Endpoints
 
 | Route | Description |
