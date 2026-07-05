@@ -2,7 +2,7 @@ services:
   hms-push-relay:
     build: ./functions
     ports:
-      - '8080:8080'
+      - '${HOST_PORT:-8080}:8080'
     restart: unless-stopped
     environment:
       - HUAWEI_APP_ID=${HUAWEI_APP_ID}
