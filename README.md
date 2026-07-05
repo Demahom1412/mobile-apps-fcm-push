@@ -1,5 +1,10 @@
 # mobile-apps-fcm-push
 
+> [!NOTE]
+> **This fork adds a self-hosted Huawei HMS Push Kit relay** for the Home Assistant
+> Companion Android app on Huawei devices without Google Play Services.
+> Check out the work on the [`hms-relay` branch](https://github.com/Demahom1412/mobile-apps-fcm-push/tree/hms-relay).
+
 This is the code that powers the official mobile app push notifications. Feel free to submit PRs!
 
 ## Developer Setup
